@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
@@ -19,39 +20,55 @@ class CourseController extends Controller
         ];
     }
 
-    public function index()
+    // Display courses belonging to the logged-in user.
+    // Admin can view all courses.
+    public function index(Request $request)
     {
-        $courses = Course::all();
+        $courses = $request->user()->role === 'admin'
+            ? Course::latest()->get()
+            : $request->user()->courses()->latest()->get();
+
         return view('course.list', compact('courses'));
     }
 
+    // Show course creation form.
     public function create()
     {
         return view('course.create');
     }
 
+    // Create a course for the currently authenticated user.
     public function store(Request $request)
     {
         $validated = $request->validate($this->rules());
 
-        Course::create($validated);
+        $request->user()->courses()->create($validated);
 
         return redirect()->route('courses.index')
             ->with('success', 'Course added successfully!');
     }
 
+    // Display a particular course.
     public function show(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.detail', compact('course'));
     }
 
+    // Show course editing form.
     public function edit(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.edit', compact('course'));
     }
 
+    // Update a course.
     public function update(Request $request, Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         $validated = $request->validate($this->rules());
 
         $course->update($validated);
@@ -60,8 +77,11 @@ class CourseController extends Controller
             ->with('success', 'Course updated successfully!');
     }
 
+    // Delete a course.
     public function destroy(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         $course->delete();
 
         return redirect()->route('courses.index')
