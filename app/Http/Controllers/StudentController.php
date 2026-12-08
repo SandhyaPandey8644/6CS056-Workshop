@@ -18,10 +18,55 @@ class StudentController extends Controller
         ];
     }
 
+    // Display the Student page only.
     public function index()
     {
-        $students = Student::all();
-        return view('student.list', compact('students'));
+        return view('student.list');
+    }
+
+    // Retrieve, search and paginate students.
+    public function data(Request $request)
+    {
+        // Get the search term.
+        $search = $request->input('search', '');
+
+        // Get the requested page.
+        $page = max(1, (int) $request->input('page', 1));
+
+        // Set the number of students per page.
+        $perPage = 10;
+
+        // Create a Student query.
+        $query = Student::query();
+
+        // Apply search condition.
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%')
+                  ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Get the total number of matching students.
+        $totalStudents = $query->count();
+
+        // Calculate the last page.
+        $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+
+        // Retrieve students for the requested page.
+        $students = $query
+            ->orderBy('id')
+            ->take($perPage)
+            ->skip(($page - 1) * $perPage)
+            ->get();
+
+        // Return students and pagination information as JSON.
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 
     public function create()
@@ -67,4 +112,3 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 }
-
