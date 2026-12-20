@@ -1,46 +1,17 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Course</title>
-</head>
-<body>
+@section('title', 'Add Course')
 
-    <h1>Add New Course</h1>
+@section('content')
 
-    <form action="/courses" method="POST">
-        @csrf
+    <div class="mx-auto max-w-3xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-        <label>Course Name:</label><br>
-        <input type="text" name="name" required><br><br>
+        <h1 class="mb-6 text-2xl font-bold text-gray-800">
+            Add New Course
+        </h1>
 
-        <label>Description:</label><br>
-        <textarea name="description"></textarea><br><br>
+        @include('course._form')
 
-        <label>Duration:</label><br>
-        <input type="text" name="duration" required><br><br>
+    </div>
 
-        <label>Fee:</label><br>
-        <input type="number" name="fee" step="0.01" min="0" required><br><br>
-
-        <label>Difficulty:</label><br>
-        <select name="difficulty" required>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-        </select><br><br>
-
-        <label>Status:</label><br>
-        <select name="is_active" required>
-            <option value="1">Active</option>
-            <option value="0">Inactive</option>
-        </select><br><br>
-
-        <button type="submit">Save Course</button>
-    </form>
-
-    <br>
-    <a href="/courses">Back to Course List</a>
-
-</body>
-</html>
+@endsection

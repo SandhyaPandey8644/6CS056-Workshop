@@ -1,40 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Register New Student</h1>
+@section('title', 'Add Student')
 
-    <form action="/students" method="POST">
-        @csrf
+@section('content')
 
-        <label>Name:</label>
-        <input type="text" name="name" required>
-        <br><br>
+    <div class="mx-auto max-w-3xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
-        <br><br>
+        <h1 class="mb-6 text-2xl font-bold text-gray-800">
+            Register New Student
+        </h1>
 
-        <label>Phone:</label>
-        <input type="text" name="phone" required>
-        <br><br>
+        @include('student._form')
 
-        <label>Address:</label>
-        <textarea name="address"></textarea>
-        <br><br>
+    </div>
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth">
-        <br><br>
-
-        <button type="submit">Save Student</button>
-    </form>
-
-    <br>
-    <a href="/students">Back to Student List</a>
-
-</body>
-</html>
+@endsection
