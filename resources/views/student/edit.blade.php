@@ -4,8 +4,14 @@
 
 @section('content')
 
-    <h1>Edit Student</h1>
+    <div class="mx-auto max-w-3xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-    @include('student._form')
+        <h1 class="mb-6 text-2xl font-bold text-gray-800">
+            Edit Student
+        </h1>
+
+        @include('student._form')
+
+    </div>
 
 @endsection

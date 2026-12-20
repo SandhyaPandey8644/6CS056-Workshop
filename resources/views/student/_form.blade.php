@@ -1,4 +1,7 @@
-<form action="{{ isset($student) ? route('students.update', $student->id) : route('students.store') }}" method="POST">
+<form action="{{ isset($student) ? route('students.update', $student->id) : route('students.store') }}"
+      method="POST"
+      class="space-y-5">
+
     @csrf
 
     @if(isset($student))
@@ -42,10 +45,15 @@
             : ''
     ])
 
-    <button type="submit">
-        {{ isset($student) ? 'Update Student' : 'Save Student' }}
-    </button>
-</form>
+    <div class="flex flex-wrap gap-3 pt-2">
+        <button type="submit"
+            class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700 transition">
+            {{ isset($student) ? 'Update Student' : 'Save Student' }}
+        </button>
 
-<br>
-<a href="{{ route('students.index') }}">Back to Student List</a>
+        <a href="{{ route('students.index') }}"
+            class="rounded-lg bg-gray-200 px-5 py-2.5 font-medium text-gray-700 hover:bg-gray-300 transition">
+            Back to Student List
+        </a>
+    </div>
+</form>
